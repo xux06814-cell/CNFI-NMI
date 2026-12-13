@@ -1,8 +1,17 @@
 # Method-to-code correspondence
 
-The default `graph_mode="paper"` follows the supplied compiled manuscript
-`BDMA_2026_0010_编译后.pdf`, SHA-256
-`8da1c637d9f0dabe0ce0ff561bf74e7eda6f03a024eca3981a62c962b0771191`.
+The default `graph_mode="paper"` implements Algorithm 1 in the
+[BDMA article](../paper/README.md). The following references use its equation
+numbers, not the pagination of earlier manuscripts.
+
+| Article | Implementation |
+|---|---|
+| Fig. 1, Algorithm 1 | Two full rankings, aligned by feature before truncation |
+| §3.1, Table 1 | `mine_pairs`, `_fit_cnfi`: rule filtering and adaptive weighting |
+| Eqs. (10)–(20) | `_eigen_rank`: directed graph, augmented operator and redistribution |
+| Eq. (26) | Empirical NMI on the original observations |
+| Eqs. (27)–(29) | One-based rank scores and weighted fusion |
+
 The main equations are implemented in `src/cnfi_nmi/selector.py`; shared input,
 binning, NMI and sklearn utilities are in `normalized_selector.py`.
 
@@ -18,12 +27,12 @@ Transactions use feature-qualified value items. `mine_pairs` counts singleton
 and pair supports by sparse matrix multiplication. This is exactly equivalent
 to FP-Growth with `max_len=2`: an infrequent singleton cannot belong to a
 frequent pair. Default support/confidence filters are .01/.1. Only rules
-between distinct features are retained. The published formula check compares
+between distinct features are retained. The archived formula check compares
 these supports with FP-Growth on real Bank observations.
 
 Metrics are ordered `[Confidence, Lift, Support, Conviction, Leverage]`.
 Conviction uses `(1-P(consequent))/(1-confidence+epsilon)`, `epsilon=1e-9`.
-The compiled manuscript's weighted sum uses **raw metric values**:
+The article's weighted sum uses **raw metric values**:
 
 ```text
 lambda = sigmoid(kappa * (log2(Lift) - theta))
@@ -73,9 +82,10 @@ NMI(X,Y) = I(X;Y) / sqrt(H(X)*H(Y))
 A constant feature or target receives zero. Empirical NMI can favor features
 with many distinct states; inspect `nmi_values_` when interpreting the ranking.
 
-Both branches rank all d inputs. With one-based rank, the compiled manuscript's
+Both branches rank all d inputs. With one-based rank, the article's
 Eqs. 27–28 use `R=(d-rank)/d`. Fusion is
 `alpha*R_CNFI+(1-alpha)*R_NMI`, matched by feature identity, default alpha=.5.
+At alpha=0 only the NMI ranking contributes; at alpha=1 only CNFI contributes.
 Ties retain input-column order. Only the final fused ranking is truncated by
 `n_features_to_select`; `None` keeps the full list. The compatibility parameter
 `cnfi_features` accepts only `None` or d.

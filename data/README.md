@@ -1,5 +1,19 @@
 # Dataset inputs
 
+## Article definitions (§4.1.1, Tables 2–4)
+
+| Dataset | Prediction target | Samples | Predictors | Class 0 / class 1 |
+|---|---|---:|---:|---|
+| Sydney Traffic (Jan 2017–Jul 2022) | Emergency response required | Not stated | 86 | Not stated |
+| CVD | Cardiovascular disease | 68,205 | 15 | Healthy 34,533 / Disease 33,672 |
+| Bank Marketing | Term deposit subscription | 45,211 | 16 | No 39,922 / Yes 5,289 |
+
+[Reported dataset profiles](../paper/datasets.csv) include the class percentages
+and feature types where specified. The traffic target is additional to the 86 inputs.
+The counts below describe a separate preparation, not corrections to the paper.
+
+## Public-data reconstruction
+
 Download original-source archives, then generate processed CSVs locally:
 
 ```bash
@@ -13,7 +27,7 @@ authentication, obtain that archive through its dataset page and save it as
 `traffic.zip`, `bank.zip` or `cardio.zip` in the raw directory. A changed archive
 must be reviewed before changing its expected hash.
 
-| Domain | Source | Manuscript | This public-data preparation |
+| Domain | Source | Article | This public-data preparation |
 |---|---|---|---|
 | Traffic | [SydneyIncidents authors](https://github.com/Future-Mobility-Lab/SydneyIncidents/tree/dac71f40900bdd136e1fb1958b07dd70b4d4b2e3), `merged-unlabeled.zip` | 86 inputs; row count unspecified | 85,611 rows, 85 inputs |
 | Financial | [UCI Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing), complete `bank-full.csv` | 45,211 rows, 16 inputs | 45,211 rows, 16 inputs |

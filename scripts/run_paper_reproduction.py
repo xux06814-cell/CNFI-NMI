@@ -64,7 +64,7 @@ def main():
               'selector_sha256':digest(Path(selector_module.__file__)),
               'base_selector_sha256':digest(Path(base_module.__file__)),
               'encoding_helper_sha256':digest(Path(__file__).with_name('run_experiment.py')),
-              'paper_sha256':MANUSCRIPT_SHA256,'threads':args.threads,
+              'paper_doi':selector_module.ARTICLE_DOI,'paper_sha256':MANUSCRIPT_SHA256,'threads':args.threads,
               'versions':{'python':platform.python_version(),'numpy':np.__version__,
                           'pandas':pd.__version__,'sklearn':sklearn.__version__,
                           'networkx':nx.__version__,'lightgbm':lightgbm.__version__,

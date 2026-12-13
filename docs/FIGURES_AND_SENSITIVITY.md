@@ -1,4 +1,14 @@
-# Sensitivity analysis and MATLAB figures
+# Reading the paper figures
+
+- **Fig. 5 (§4.3):** alpha weights CNFI in Eq. (29). The left endpoint
+  is NMI alone and the right endpoint is CNFI alone. The article figure
+  is not a table of per-fold observations. New curves use measured inputs.
+- **Fig. 6:** size shows the within-dataset min–max scaled fusion score;
+  color shows separately scaled NMI. An orange border means a scaled
+  fusion score strictly above 0.80. The symmetric, pruned display is not
+  the directed graph used for Eigen-Rank.
+- **Table 5:** see [reported means and SDs](../paper/table5.csv) for the
+  original top-four comparison. The MATLAB script below plots a new run.
 
 ## Generate your results
 

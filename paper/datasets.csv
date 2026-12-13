@@ -1,0 +1,4 @@
+dataset,table,page,target,rows,inputs,numerical,categorical,missing,class0,class0_count,class0_pct,class1,class1_count,class1_pct
+Sydney Traffic,2,9,Emergency response required,,86,,,,,,,,,
+CVD,3,9,Cardiovascular disease,68205,15,7,8,0,Healthy,34533,50.63,Disease,33672,49.37
+Bank Marketing,4,9,Term deposit subscription,45211,16,7,9,0,No,39922,88.30,Yes,5289,11.70

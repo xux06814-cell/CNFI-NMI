@@ -1,6 +1,25 @@
-# Experiment settings
+# Experimental protocol
 
-## Install and prepare
+## Paper results and settings
+
+For the values reported in §§4.1.3–4.1.5 and Table 5, see the
+[article tables](../paper/README.md). The paper describes Python 3.8,
+PyTorch and scikit-learn, with LightGBM as the classifier. It uses five-fold
+cross-validation, five equal-frequency bins for CNFI, the original values
+for NMI, and a grid search over learning rates in [0.01, 0.10] and depths
+in [3, 7]. Preprocessing and selection are fitted on each outer training
+fold before the inner search. The outer test fold is not used for selection.
+Algorithm 1 allows an optional feature budget. Section 4.1.3 gives 12 as
+an example; Table 5 specifically uses four features.
+
+## Running an independent experiment
+
+The commands below use reconstructed public inputs. They do not recover
+the original training folds. New checkpoint contracts identify the article
+DOI and reference PDF hash. For earlier checkpoints use their matching code
+and environment; do not overwrite the archived contracts.
+
+### Install and prepare
 
 Python 3.10+ is supported. Install the maintained implementation and run its
 formula and API checks:
@@ -13,10 +32,10 @@ python scripts/prepare_public_data.py --raw-dir data/raw --output data/processed
 ```
 
 Archive hashes and preprocessing are defined in [data/README.md](../data/README.md).
-The manuscript's exact medical cleaning and the traffic input-count difference
-are recorded there alongside the actual processed dimensions.
+The article does not specify every medical cleaning threshold. See the data
+notes for differences in medical row count and traffic input count.
 
-## Full public-data protocol
+### Full public-data protocol
 
 Use a new result root for each independent run:
 

@@ -1,6 +1,6 @@
 """Earlier normalized implementation and shared sklearn input/NMI utilities.
 
-The public selector in selector.py defaults to the compiled manuscript's raw
+The public selector in selector.py defaults to the BDMA article's raw
 operator. This module retains the previous normalized mode for compatibility.
 """
 

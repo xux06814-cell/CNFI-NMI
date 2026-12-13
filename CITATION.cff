@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the CNFI-NMI manuscript."
-title: "CNFI-NMI: A Robust Feature Selection Framework Integrating Complex Network Interactions and Normalized Mutual Information"
+message: "If you use this software, please cite the CNFI-NMI article."
+title: "CNFI-NMI: A robust feature selection framework integrating complex network interactions and normalized mutual information"
 type: software
 version: 0.1.0
 repository-code: "https://github.com/xux06814-cell/CNFI-NMI"
@@ -25,9 +25,10 @@ authors:
     given-names: Liangchen
 preferred-citation:
   type: article
-  title: "CNFI-NMI: A Robust Feature Selection Framework Integrating Complex Network Interactions and Normalized Mutual Information"
+  title: "CNFI-NMI: A robust feature selection framework integrating complex network interactions and normalized mutual information"
   journal: "Big Data Mining and Analytics"
   year: 2026
+  doi: "10.26599/BDMA.2026.9020021"
   authors:
     - family-names: Li
       given-names: Xiaoming

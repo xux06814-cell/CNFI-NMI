@@ -1,4 +1,4 @@
-"""CNFI-NMI for the compiled manuscript, raw Eqs. (5)-(29).
+"""CNFI-NMI for the BDMA article, raw Eqs. (5)-(29).
 
 The previous normalized implementation remains available through the explicit
 ``graph_mode="normalized"`` compatibility option. The default is ``paper``.
@@ -11,7 +11,9 @@ from mlxtend.frequent_patterns import association_rules
 
 from .normalized_selector import CNFINMISelector as _NormalizedSelector, METRIC_ORDER
 
-MANUSCRIPT_SHA256='8da1c637d9f0dabe0ce0ff561bf74e7eda6f03a024eca3981a62c962b0771191'
+# Reference for new run contracts only; archived runs retain their original hash.
+ARTICLE_DOI='10.26599/BDMA.2026.9020021'
+MANUSCRIPT_SHA256='6812197fb5d162be0774cde008c7453bd03b8cc751c17148b684c54c918799f4'
 
 METRICS=['confidence','lift','support','conviction','leverage']
 
@@ -97,7 +99,7 @@ class CNFINMISelector(_NormalizedSelector):
     """Rank all features and optionally retain the final top-k fusion.
 
     ``paper`` uses raw rule metrics, Q=[[A,1],[q.T,0]], L2 iteration and
-    (d-rank)/d, as specified in the compiled manuscript. ``normalized`` retains
+    (d-rank)/d, as specified in the BDMA article. ``normalized`` retains
     the earlier metric-scaled, stochastic-operator implementation explicitly.
     Quantile bins are fitted only in ``fit``; NMI uses original observations.
     """
